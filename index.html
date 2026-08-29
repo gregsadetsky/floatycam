@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; background: transparent; overflow: hidden; }
+  body { -webkit-app-region: drag; -webkit-user-select: none; }
+  #cam {
+    width: 100vw; height: 100vh;
+    object-fit: cover;
+    border-radius: 50%;
+    transform: scaleX(-1);
+  }
+</style>
+</head>
+<body>
+<video id="cam" autoplay muted playsinline></video>
+<script>
+  navigator.mediaDevices.getUserMedia({ video: { width: 1280, height: 720 }, audio: false })
+    .then((s) => { document.getElementById("cam").srcObject = s; })
+    .catch((e) => { document.body.style.background = "red"; console.error(e); });
+</script>
+</body>
+</html>
